@@ -14,7 +14,7 @@ export const Hero = memo<HeroProps>(function Hero({ onScrollToCatalog }) {
       <div className="absolute top-1/2 right-1/4 w-12 h-12 rounded-2xl bg-rose-200/30 -rotate-6 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-amber-50 via-white to-sky-50 rounded-3xl p-6 sm:p-10 border-2 border-amber-200/80 shadow-2xs relative">
+        <div className="bg-gradient-to-br from-amber-50 via-white to-sky-50 rounded-3xl p-5 sm:p-10 border-2 border-amber-200/80 shadow-2xs relative">
           <div className="max-w-3xl">
             <h1 className="font-['Fredoka'] text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]">
               Pañales originales para cuidar la piel y el sueño de tu bebé
@@ -28,7 +28,7 @@ export const Hero = memo<HeroProps>(function Hero({ onScrollToCatalog }) {
             <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
               <button
                 onClick={onScrollToCatalog}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-['Fredoka'] font-bold text-base sm:text-lg shadow-sm shadow-amber-300/40 active:scale-98 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-400 transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-['Fredoka'] font-bold text-base sm:text-lg shadow-sm shadow-amber-300/40 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-400 transition-all cursor-pointer"
               >
                 <span>Explorar Catálogo de Pañales</span>
                 <ArrowDown className="w-5 h-5 text-amber-950" />

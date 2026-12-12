@@ -15,6 +15,22 @@
   --color-toy-card: #FFFFFF;
 }
 
+/* Prevent accidental horizontal scroll on mobile without breaking position: sticky */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails while keeping touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Browser surfaces: selection themed from brand palette */
 ::selection {
   background-color: #FFB800;

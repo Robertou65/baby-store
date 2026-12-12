@@ -105,7 +105,7 @@ export const SizeGuideModal = memo<SizeGuideModalProps>(function SizeGuideModal(
         />
 
         {/* Modal Window */}
-        <div className="relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-[#FDFBF7] p-6 text-left shadow-2xl border-2 border-amber-300 transition-all">
+        <div className="relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-[#FDFBF7] p-4 sm:p-6 text-left shadow-2xl border-2 border-amber-300 transition-all">
           <div className="flex items-center justify-between pb-4 border-b border-amber-200">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center font-bold">
@@ -130,7 +130,7 @@ export const SizeGuideModal = memo<SizeGuideModalProps>(function SizeGuideModal(
             </button>
           </div>
 
-          <div className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="mt-5 space-y-3.5 max-h-[65dvh] sm:max-h-[60vh] overflow-y-auto overscroll-contain pr-1">
             {GUIDE_DATA.map((item) => {
               const colors = getStageColor(item.stage);
               return (
@@ -144,8 +144,8 @@ export const SizeGuideModal = memo<SizeGuideModalProps>(function SizeGuideModal(
                     >
                       {item.stage}
                     </span>
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <h4 className="font-['Fredoka'] text-base font-bold text-slate-800">
                           {item.title}
                         </h4>
@@ -165,7 +165,7 @@ export const SizeGuideModal = memo<SizeGuideModalProps>(function SizeGuideModal(
 
                   <button
                     onClick={() => handleChooseStage(item.stage)}
-                    className="self-end sm:self-center shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-amber-950 text-white font-['Fredoka'] text-xs font-bold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="w-full sm:w-auto sm:self-center shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-amber-950 text-white font-['Fredoka'] text-xs font-bold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     Ver pañales {item.stage}
                   </button>

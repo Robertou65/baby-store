@@ -98,16 +98,16 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FDFBF7] shadow-2xl border-l-2 border-amber-200 flex flex-col">
+      <div className="fixed inset-0 sm:inset-y-0 sm:left-auto sm:right-0 flex justify-end w-full sm:max-w-full sm:pl-10 pointer-events-none">
+        <div className="pointer-events-auto w-full sm:w-screen sm:max-w-md h-full bg-[#FDFBF7] shadow-2xl sm:border-l-2 border-amber-200 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="p-5 sm:p-6 bg-white border-b border-slate-200/80 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center font-bold">
+          <div className="shrink-0 p-4 sm:p-6 bg-white border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-700 flex items-center justify-center font-bold shrink-0">
                 <ShoppingBag className="w-5 h-5 text-amber-600" />
               </div>
-              <div>
-                <h2 id="cart-drawer-title" className="font-['Fredoka'] text-xl font-bold text-slate-900">
+              <div className="min-w-0">
+                <h2 id="cart-drawer-title" className="font-['Fredoka'] text-lg sm:text-xl font-bold text-slate-900 truncate">
                   Tu Carrito de Pañales
                 </h2>
                 <p className="text-xs text-slate-600 font-medium">
@@ -118,7 +118,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-amber-400 transition-colors cursor-pointer"
+              className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-amber-400 transition-colors cursor-pointer"
               aria-label="Cerrar carrito de compras"
             >
               <X className="w-5 h-5" />
@@ -126,7 +126,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
           </div>
 
           {/* Cart Content */}
-          <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
             {items.length === 0 ? (
               <div className="py-16 text-center">
                 <BrandLogo size="lg" className="mx-auto mb-4" />
@@ -153,10 +153,10 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                     return (
                       <div
                         key={item.product.id}
-                        className="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs flex items-center gap-3"
+                        className="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs flex items-start gap-3"
                       >
                         {/* Thumbnail */}
-                        <div className="w-16 h-16 rounded-xl bg-slate-50 p-1.5 shrink-0 flex items-center justify-center">
+                        <div className="w-16 h-16 rounded-xl bg-[#F8F5EE] p-1.5 shrink-0 flex items-center justify-center">
                           <img
                             src={item.product.image}
                             alt={item.product.name}
@@ -164,58 +164,65 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                           />
                         </div>
 
-                        {/* Info */}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1.5 mb-0.5">
-                            <span
-                              className={`text-xs font-bold px-2 py-0.5 rounded-full ${stage.bg} ${stage.text}`}
+                        {/* Info & Controls */}
+                        <div className="flex-1 min-w-0 flex flex-col gap-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                <span
+                                  className={`text-xs font-bold px-2 py-0.5 rounded-full ${stage.bg} ${stage.text}`}
+                                >
+                                  {item.product.size}
+                                </span>
+                                <span className="text-xs text-slate-500 font-semibold uppercase">
+                                  {item.product.brand}
+                                </span>
+                              </div>
+                              <h4 className="font-['Fredoka'] text-sm sm:text-base font-bold text-slate-800 leading-snug line-clamp-2">
+                                {item.product.name}
+                              </h4>
+                            </div>
+
+                            {/* Remove */}
+                            <button
+                              onClick={() => onRemoveItem(item.product.id)}
+                              className="p-2 -mr-1.5 -mt-1 shrink-0 text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400 rounded-lg"
+                              title="Eliminar producto"
+                              aria-label={`Eliminar ${item.product.name} del carrito`}
                             >
-                              {item.product.size}
-                            </span>
-                            <span className="text-xs text-slate-500 font-semibold uppercase">
-                              {item.product.brand}
-                            </span>
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           </div>
-                          <h4 className="font-['Fredoka'] text-sm font-bold text-slate-800 truncate">
-                            {item.product.name}
-                          </h4>
-                          <span className="text-xs font-bold text-slate-900 block tabular-nums">
-                            {formatCOP(subtotal)}
-                          </span>
-                        </div>
 
-                        {/* Quantity Counter with comfortable touch targets */}
-                        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                          <button
-                            onClick={() => onUpdateQuantity(item.product.id, -1)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center font-bold text-xs shadow-2xs transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
-                            title="Disminuir"
-                            aria-label={`Disminuir cantidad de ${item.product.name}`}
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
-                          <span className="w-7 text-center text-xs font-bold text-slate-800 tabular-nums">
-                            {item.quantity}
-                          </span>
-                          <button
-                            onClick={() => onUpdateQuantity(item.product.id, 1)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 flex items-center justify-center font-bold text-xs shadow-2xs transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
-                            title="Aumentar"
-                            aria-label={`Aumentar cantidad de ${item.product.name}`}
-                          >
-                            <Plus className="w-3.5 h-3.5 text-amber-950" />
-                          </button>
-                        </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-['Fredoka'] text-base font-bold text-slate-900 tabular-nums">
+                              {formatCOP(subtotal)}
+                            </span>
 
-                        {/* Remove */}
-                        <button
-                          onClick={() => onRemoveItem(item.product.id)}
-                          className="p-2 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400 rounded-lg"
-                          title="Eliminar producto"
-                          aria-label={`Eliminar ${item.product.name} del carrito`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                            {/* Quantity Counter with comfortable touch targets */}
+                            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+                              <button
+                                onClick={() => onUpdateQuantity(item.product.id, -1)}
+                                className="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center font-bold text-xs shadow-2xs transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+                                title="Disminuir"
+                                aria-label={`Disminuir cantidad de ${item.product.name}`}
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="min-w-7 text-center text-xs font-bold text-slate-800 tabular-nums">
+                                {item.quantity}
+                              </span>
+                              <button
+                                onClick={() => onUpdateQuantity(item.product.id, 1)}
+                                className="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 flex items-center justify-center font-bold text-xs shadow-2xs transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+                                title="Aumentar"
+                                aria-label={`Aumentar cantidad de ${item.product.name}`}
+                              >
+                                <Plus className="w-3.5 h-3.5 text-amber-950" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     );
                   })}
@@ -224,7 +231,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                 {/* Delivery Information Section */}
                 <div className="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-2xs space-y-3 mt-6">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-amber-950">
-                    <Truck className="w-4 h-4 text-amber-600" />
+                    <Truck className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>Datos de entrega para WhatsApp (Opcional):</span>
                   </div>
 
@@ -235,18 +242,18 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Tu nombre completo"
                       aria-label="Nombre completo del cliente"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus-visible:outline-hidden transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-300/60 focus-visible:outline-none transition-all"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input
                       type="tel"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="Celular / WhatsApp"
                       aria-label="Número de celular o WhatsApp"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus-visible:outline-hidden transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-300/60 focus-visible:outline-none transition-all"
                     />
                     <input
                       type="text"
@@ -254,7 +261,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                       onChange={(e) => setCustomerAddress(e.target.value)}
                       placeholder="Dirección y barrio"
                       aria-label="Dirección de entrega y barrio"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus-visible:outline-hidden transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-300/60 focus-visible:outline-none transition-all"
                     />
                   </div>
 
@@ -265,7 +272,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                       onChange={(e) => setCustomerNotes(e.target.value)}
                       placeholder="Instrucciones adicionales (ej. Torre 2, apto 401)"
                       aria-label="Instrucciones adicionales de entrega"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus-visible:outline-hidden transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-300/60 focus-visible:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -273,7 +280,7 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
                 <div className="text-right">
                   <button
                     onClick={onClearCart}
-                    className="text-xs font-bold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                    className="text-xs font-bold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer py-1.5 px-2 rounded-lg"
                   >
                     Vaciar todo el carrito
                   </button>
@@ -284,24 +291,24 @@ export const CartDrawer = memo<CartDrawerProps>(function CartDrawer({
 
           {/* Footer Checkout Trigger */}
           {items.length > 0 ? (
-            <div className="p-5 sm:p-6 bg-white border-t border-slate-200 space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="shrink-0 p-4 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-6 bg-white border-t border-slate-200 space-y-3 sm:space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
                   <span className="text-xs text-slate-500 block font-medium">Total a pagar:</span>
                   <span className="font-['Fredoka'] text-2xl font-bold text-slate-900 tabular-nums">
                     {formatCOP(totalAmount)}
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0">
                   Entrega local disponible
                 </span>
               </div>
 
               <button
                 onClick={handleSendWhatsAppOrder}
-                className="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-['Fredoka'] font-bold text-base flex items-center justify-center gap-2.5 shadow-md shadow-emerald-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-500 transition-all cursor-pointer"
+                className="w-full py-3.5 sm:py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-['Fredoka'] font-bold text-base flex items-center justify-center gap-2.5 shadow-md shadow-emerald-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-500 transition-all cursor-pointer"
               >
-                <MessageCircle className="w-5 h-5 text-white" />
+                <MessageCircle className="w-5 h-5 text-white shrink-0" />
                 <span>Pedir por WhatsApp Ahora</span>
               </button>
 

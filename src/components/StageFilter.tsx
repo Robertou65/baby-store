@@ -37,7 +37,7 @@ export const StageFilter = memo<StageFilterProps>(function StageFilter({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Buscar por marca, talla (ej. T1, T2), línea..."
             aria-label="Buscar pañales por marca, talla o línea"
-            className="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-200 focus-visible:outline-hidden transition-all"
+            className="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-200 focus-visible:outline-none transition-all"
           />
           {searchQuery ? (
             <button
@@ -73,13 +73,13 @@ export const StageFilter = memo<StageFilterProps>(function StageFilter({
       {/* Stage Selector Pills (The Playroom Blocks) */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <span className="font-['Fredoka'] text-base font-bold text-slate-900 flex items-center gap-2">
+          <span className="font-['Fredoka'] text-base font-bold text-slate-900 flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span>Selecciona la Talla del Bebé</span>
             <span className="text-xs font-normal text-slate-600 font-sans">(por etapa y peso)</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {STAGES.map((stage) => {
             const isSelected = selectedStage === stage.id;
             return (

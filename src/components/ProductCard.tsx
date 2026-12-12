@@ -26,7 +26,7 @@ export const ProductCard = memo<ProductCardProps>(function ProductCard({
       style={{ contentVisibility: 'auto', containIntrinsicSize: '0 450px' }}
     >
       {/* Top Badges */}
-      <div className="flex items-center justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         {/* Stage Badge */}
         <span
           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold font-['Fredoka'] ${stageStyle.bg} ${stageStyle.text} border ${stageStyle.border}`}

@@ -224,7 +224,7 @@ export const App = () => {
     selectedStage !== 'ALL' || selectedBrand !== 'Todas' || searchQuery.trim() !== '';
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-[#FDFBF7]">
+    <div className={`min-h-screen flex flex-col font-sans bg-[#FDFBF7] ${totalCartCount > 0 ? 'pb-24 sm:pb-0' : ''}`}>
       {/* Top Navbar */}
       <Navbar
         cartCount={totalCartCount}
@@ -280,7 +280,7 @@ export const App = () => {
 
           {/* Product Grid */}
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {filteredProducts.map((product) => {
                 const quantityInCart = cartQuantityMap.get(product.id) ?? 0;
                 return (
@@ -302,10 +302,10 @@ export const App = () => {
 
       {/* Floating Bottom Cart Pill on Mobile - Explicit conditional rendering (rendering-conditional-render) */}
       {totalCartCount > 0 && !isCartOpen ? (
-        <div className="fixed bottom-4 inset-x-4 sm:hidden z-40">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-4 sm:hidden z-40">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="w-full p-4 rounded-2xl bg-amber-500 text-amber-950 font-['Fredoka'] font-bold shadow-xl shadow-amber-500/30 flex items-center justify-between border-2 border-amber-300 active:scale-98 transition-transform cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="w-full p-4 rounded-2xl bg-amber-500 text-amber-950 font-['Fredoka'] font-bold shadow-xl shadow-amber-500/30 flex items-center justify-between gap-2 border-2 border-amber-300 active:scale-[0.98] transition-transform cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500"
           >
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-sans tabular-nums font-bold">

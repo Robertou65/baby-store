@@ -31,7 +31,7 @@ Primarily mobile and responsive web browsing. Parents often shop during brief wi
 - Catalog initial phase: Diaper selection across major brands (Babysec, Pequeñín, Winny) spanning sizes T0 to T5, package counts (16u to 100u), and prices in COP.
 - Planned future categories: Baby clothing, personal hygiene & care, nursery essentials, and accessories.
 - Technical stack: Vite + React, TypeScript, and Tailwind CSS.
-- Asset note: Current product photography in `assets/` is in HEIC format; web delivery will require web-compatible formats (PNG/WebP/JPG).
+- Asset note: Product photography in `assets/` is stored in web-ready `.webp` format and bundled directly by Vite.
 
 ## Brand Commitments
 
